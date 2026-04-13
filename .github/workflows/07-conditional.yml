@@ -1,0 +1,23 @@
+name: 07 Conditional runs (if context)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  always:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "runs on every trigger"
+
+  only-main:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - run: echo "only main branch"
+
+  only-dispatch:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - run: echo "only manual dispatch"

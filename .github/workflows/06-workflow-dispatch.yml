@@ -1,0 +1,37 @@
+name: 06 Dispatch (post-fix)
+on:
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        description: 'Log level'
+        required: true
+        default: 'warning'
+        type: choice
+        options:
+          - info
+          - warning
+          - debug
+      environment:
+        description: 'Environment name'
+        type: string
+        required: true
+        default: 'dev'
+      matrix:
+        description: 'matrix parameter as JSON'
+        type: string
+        required: true
+        default: '{"version":[20,22],"os":["ubuntu-latest"]}'
+
+jobs:
+  log-the-inputs:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: ${{ fromJSON(inputs.matrix) }}
+    steps:
+      - name: Running for ${{ matrix.version }} and ${{ matrix.os }}
+        run: |
+          echo "Log level: $LEVEL"
+          echo "Environment: $ENVIRONMENT"
+        env:
+          LEVEL: ${{ inputs.logLevel }}
+          ENVIRONMENT: ${{ inputs.environment }}
